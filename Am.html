@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<meta name="description" content="یه بازی کوچولوی عاشقانه مخصوص مریم ❤️">
+<title>یه چیزی بین من و مریم ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --pink: #ff477e;
+    --pink2: #ff7aa5;
+    --dark: #742344;
+    --light: #fff0f5;
+    --glass: rgba(255,255,255,.88);
+    --shadow: 0 20px 70px rgba(220,60,120,.18);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+        radial-gradient(circle at 10% 10%, #ffe0eb 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #ffd6e5 0, transparent 40%),
+        linear-gradient(135deg, #fff6fa, #fff0f5, #ffe9f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+.bg-heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 22px;
+    opacity: .15;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 30px;
+    padding: 35px 28px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    overflow: visible;
+    animation: appear .6s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.top-heart {
+    font-size: 55px;
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
+h1 {
+    font-size: clamp(23px, 5vw, 30px);
+    font-weight: 800;
+    color: #c52f65;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #a15a76;
+    font-size: 15px;
+    line-height: 2.1;
+    margin-bottom: 25px;
+}
+
+.progress-wrap {
+    width: 100%;
+    height: 7px;
+    background: #ffe0eb;
+    border-radius: 20px;
+    margin-bottom: 27px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff477e, #ff9abb);
+    border-radius: 20px;
+    transition: width .5s;
+}
+
+.step {
+    font-size: 12px;
+    color: #bb7893;
+    margin-bottom: 12px;
+}
+
+.question {
+    font-size: clamp(19px, 4.5vw, 23px);
+    line-height: 2;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: #722442;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    min-height: 115px;
+}
+
+.option {
+    width: 100%;
+    padding: 16px 18px;
+    min-height: 58px;
+    border: 1px solid #ffd0df;
+    border-radius: 18px;
+    background: #fff;
+    color: #a52b5a;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background .2s;
+    animation: pulse 2s infinite;
+    box-shadow: 0 5px 18px rgba(255,71,126,.08);
+}
+
+@keyframes pulse {
+    0%,100% { box-shadow: 0 5px 18px rgba(255,71,126,.08); }
+    50% { box-shadow: 0 5px 24px rgba(255,71,126,.20); }
+}
+
+.option:hover {
+    background: #fff0f6;
+    transform: translateY(-2px);
+}
+
+.option.first {
+    background: linear-gradient(135deg, #ff477e, #ff79a3);
+    color: white;
+    border: none;
+}
+
+.option.first:hover {
+    background: linear-gradient(135deg, #f52c6a, #ff6798);
+}
+
+.option.runaway {
+    position: relative;
+    z-index: 5;
+    transition: left .18s ease, top .18s ease;
+}
+
+.note {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #c18aa0;
+    line-height: 2;
+}
+
+.final-message {
+    line-height: 2.4;
+    font-size: 16px;
+    color: #81334f;
+    margin: 20px 0;
+}
+
+.final-message strong {
+    color: #e32f6b;
+    font-size: 20px;
+}
+
+.screenshot-box {
+    background: linear-gradient(135deg, #fff0f6, #ffe0eb);
+    border: 1px dashed #ff8eb4;
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 2.3;
+}
+
+.footer {
+    margin-top: 20px;
+    color: #cb8aa4;
+    font-size: 11px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.start-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ff477e, #ff79a3);
+    color: white;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    animation: pulse 1.8s infinite;
+    box-shadow: 0 10px 30px rgba(255,71,126,.2);
+    transition: transform .2s;
+}
+
+.start-btn:hover {
+    transform: scale(1.03);
+}
+
+.tease {
+    color: #e32f6b;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 15px;
+    animation: appear .3s ease;
+}
+
+/* پاپ آپ شیطنت آمیز */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(90, 20, 50, .45);
+    backdrop-filter: blur(7px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: appear .3s ease;
+}
+
+.popup {
+    width: 100%;
+    max-width: 390px;
+    background: linear-gradient(135deg, #fff7fb, #ffe3ed);
+    border: 1px solid white;
+    border-radius: 28px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 20px 80px rgba(180,30,90,.3);
+}
+
+.popup-emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.popup h2 {
+    color: #d72f6b;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.popup p {
+    color: #85334f;
+    line-height: 2.2;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.popup-btn {
+    width: 100%;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ff477e, #ff79a3);
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 15px;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 14px;
+    }
+
+    .card {
+        padding: 28px 19px;
+        border-radius: 25px;
+    }
+
+    .option {
+        font-size: 14px;
+        padding: 15px 12px;
+    }
+
+    .top-heart {
+        font-size: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <main class="card" id="card">
+
+        <div class="top-heart">💗</div>
+
+        <div class="progress-wrap hidden" id="progressWrap">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="step hidden" id="step"></div>
+
+        <h1 id="title">مریم جون، یه چیزی برات دارم... ❤️</h1>
+
+        <p class="subtitle" id="subtitle">
+            قبل از شروع یه خواهش دارم عشقم 🥹<br><br>
+
+            <strong>حتماً با کامپیوتر یا لپ‌تاپ و موس وارد این بازی شو!</strong><br><br>
+
+            کل روزم رو برای ساخت این سایت گذاشتم
+            تا یه لبخند روی لب عشق زندگیم بیارم. 🥹❤️
+        </p>
+
+        <div class="question hidden" id="question"></div>
+
+        <div class="options" id="options">
+            <button class="start-btn" id="startBtn" onclick="startQuiz()">
+                باشه عشقم، بزن بریم ❤️
+            </button>
+        </div>
+
+        <div class="note" id="note">
+            مخصوص مریم، از طرف یه پسر عاشق 💕
+        </div>
+
+        <div class="footer">
+            Made with ❤️ just for Maryam
+        </div>
+
+    </main>
+</div>
+
+<script>
+const questions = [
+{
+q: "هنوزم منو دوست داری یا از دستم خیلی عصبانی‌ای؟",
+a: "آره، هنوزم عاشقتم ❤️",
+b: "نه، فعلاً قهرم 😒"
+},
+{
+q: "قبول داری من حتی تو روزای سخت زندگیم هم دارم تلاش می‌کنم خوشحالت کنم؟",
+a: "آره، می‌دونم چقدر تلاش می‌کنی 🥹",
+b: "نه، من هنوز توجه بیشتری می‌خوام!"
+},
+{
+q: "اگه الان پیشت بودم، اجازه می‌دادی بغلت کنم؟",
+a: "آره، بیا بغلم عشقم 🫂",
+b: "نه، فعلاً برو اون‌ور! 😤"
+},
+{
+q: "اگه برگردیم به روزای اول آشناییمون، دوباره عاشق همین پسر دیوونه می‌شی؟ 🥹",
+a: "آره، هزار بار دیگه ❤️",
+b: "نه، این دفعه خودت باید عاشقم کنی! 😂"
+},
+{
+q: "اگه امشب قرار بود فقط دوتایی باشیم، کدومو انتخاب می‌کردی؟ 😏",
+a: "یه شب پر از بغل و بوس و عشق ❤️",
+b: "یه شب که تو فقط حرف بزنی و من بخوابم 😂"
+},
+{
+q: "حاضری به جای قهر طولانی، با هم حرف بزنیم و مشکلاتمون رو حل کنیم؟",
+a: "آره، بیا با هم حلش کنیم ❤️",
+b: "نه، فعلاً می‌خوام ناز کنم 😌"
+},
+{
+q: "به نظرت من هنوز همون پسر دوست‌داشتنی اول رابطه‌ام؟",
+a: "آره، هنوزم همونی ❤️",
+b: "نه، باید بیشتر تلاش کنی! 😏"
+},
+{
+q: "اگه همین الان بهت بگم دلم یه بغل محکم می‌خواد، چیکار می‌کنی؟",
+a: "میام بغلت می‌کنم 🥹",
+b: "می‌گم اول برو آدم شو بعد بیا 😂"
+},
+{
+q: "یه فرصت دیگه بهم می‌دی که بیشتر بهت توجه کنم و خوشحالت کنم؟",
+a: "آره، چون دوستت دارم ❤️",
+b: "نه، اول باید با عمل ثابت کنی!"
+},
+{
+q: "خب حالا که تا اینجا اومدی، با من آشتی می‌کنی یا می‌خوای همچنان اذیتم کنی؟ 😭",
+a: "آشتی می‌کنم، بیا بغلم ❤️",
+b: "نه،  من قهرم! 😘"
+}
+];
+
+let current = 0;
+let movingButton = null;
+let moveCount = 0;
+let popupShown = false;
+let teaseMessage = null;
+
+/* موقعیت اولیه دکمه برای فرار در محدوده نزدیک */
+let originalX = 0;
+let originalY = 0;
+let buttonWidth = 0;
+let buttonHeight = 0;
+
+const card = document.getElementById("card");
+const title = document.getElementById("title");
+const subtitle = document.getElementById("subtitle");
+const question = document.getElementById("question");
+const options = document.getElementById("options");
+const step = document.getElementById("step");
+const progress = document.getElementById("progress");
+const progressWrap = document.getElementById("progressWrap");
+const note = document.getElementById("note");
+
+function startQuiz() {
+    current = 0;
+    progressWrap.classList.remove("hidden");
+    step.classList.remove("hidden");
+    question.classList.remove("hidden");
+    showQuestion();
+}
+
+function answer(choice) {
+    if (choice === 1) {
+        showTease();
+        return;
+    }
+
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        showFinal();
+    }
+}
+
+function showQuestion() {
+    const q = questions[current];
+
+    card.style.animation = "none";
+    void card.offsetWidth;
+    card.style.animation = "appear .6s ease";
+
+    step.innerText = `سؤال ${current + 1} از ${questions.length}`;
+
+    progress.style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    title.innerText = "یه سؤال دیگه، عشق من ❤️";
+
+    subtitle.innerText =
+        "مریم جون، جوابت هر چی باشه، تو برای من عزیزی 💕";
+
+    question.innerText = q.q;
+
+    options.innerHTML = `
+        <button class="option first" onclick="answer(0)">
+            ${q.a}
+        </button>
+
+        <button class="option runaway" id="runaway">
+            ${q.b}
+        </button>
+    `;
+
+    note.innerText = "فقط یه جواب کوچولو مونده به آشتی 💗";
+
+    movingButton = document.getElementById("runaway");
+
+    moveCount = 0;
+    popupShown = false;
+
+    /* پاک کردن موقعیت قبلی */
+    movingButton.style.position = "relative";
+    movingButton.style.left = "";
+    movingButton.style.top = "";
+    movingButton.style.width = "";
+    movingButton.style.zIndex = "";
+
+    movingButton.addEventListener("pointerenter", moveButton);
+    movingButton.addEventListener("pointerdown", handleRunaway);
+}
+
+function showTease() {
+    if (teaseMessage) {
+        teaseMessage.remove();
+    }
+
+    teaseMessage = document.createElement("div");
+    teaseMessage.className = "tease";
+
+    teaseMessage.innerText =
+        "اه چقدر سمج و کله‌شقی مریم 😂❤️ گزینه اول رو بزن دیگه!";
+
+    options.prepend(teaseMessage);
+
+    if (movingButton) {
+        movingButton.innerText = "بازم نه؟! 😂";
+    }
+}
+
+function moveButton(e) {
+    if (e && e.pointerType === "touch") return;
+
+    const btn = movingButton;
+    if (!btn) return;
+
+    /* بار اول موقعیت اولیه دکمه را ثبت می‌کنیم */
+    if (btn.dataset.moved !== "true") {
+        const rect = btn.getBoundingClientRect();
+
+        originalX = rect.left;
+        originalY = rect.top;
+        buttonWidth = rect.width;
+        buttonHeight = rect.height;
+
+        btn.style.position = "fixed";
+        btn.style.left = originalX + "px";
+        btn.style.top = originalY + "px";
+        btn.style.width = buttonWidth + "px";
+        btn.style.zIndex = "9999";
+
+        btn.dataset.moved = "true";
+    }
+
+    /*
+       دکمه فقط در محدوده نزدیک به موقعیت اولیه حرکت می‌کند.
+       شعاع فرار حداکثر حدود 110 پیکسل است.
+    */
+    const radiusX = 110;
+    const radiusY = 85;
+
+    const margin = 12;
+
+    const minX = Math.max(
+        margin,
+        originalX - radiusX
+    );
+
+    const maxX = Math.min(
+        window.innerWidth - buttonWidth - margin,
+        originalX + radiusX
+    );
+
+    const minY = Math.max(
+        margin,
+        originalY - radiusY
+    );
+
+    const maxY = Math.min(
+        window.innerHeight - buttonHeight - margin,
+        originalY + radiusY
+    );
+
+    let x = minX + Math.random() * Math.max(0, maxX - minX);
+    let y = minY + Math.random() * Math.max(0, maxY - minY);
+
+    /* نگذار دکمه بیش از حد به موقعیت قبلی نزدیک شود */
+    const minDistance = 45;
+    const dx = x - originalX;
+    const dy = y - originalY;
+
+    if (Math.sqrt(dx * dx + dy * dy) < minDistance) {
+        x = Math.min(maxX, Math.max(minX, originalX + radiusX * 0.65));
+        y = Math.min(maxY, Math.max(minY, originalY - radiusY * 0.65));
+    }
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    moveCount++;
+
+    if (moveCount >= 4 && !popupShown) {
+        popupShown = true;
+        showPopup();
+    }
+}
+
+function handleRunaway(e) {
+    e.preventDefault();
+
+    if (e.pointerType === "touch") {
+        showTease();
+    } else {
+        moveButton(e);
+    }
+}
+
+function showPopup() {
+    const overlay = document.createElement("div");
+    overlay.className = "popup-overlay";
+
+    overlay.innerHTML = `
+        <div class="popup">
+            <div class="popup-emoji">🥹💗</div>
+
+            <h2>وای نفسم گرفت مریم!</h2>
+
+            <p>
+                چقدر دنبالش می‌کنی؟ 😂❤️<br>
+                چقدر کله‌شقی تو دختر! لج‌بازی نکن دیگه! 😘
+            </p>
+
+            <button class="popup-btn" id="popupClose">
+                باشه بابا، گزینه اول رو می‌زنم ❤️
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    document.getElementById("popupClose").onclick = () => {
+        overlay.remove();
+
+        if (movingButton) {
+            movingButton.innerText = questions[current].b;
+        }
+    };
+}
+
+function showFinal() {
+    card.style.animation = "appear .6s ease";
+
+    progress.style.width = "100%";
+
+    step.innerText = "پایان مأموریت آشتی ❤️";
+
+    title.innerText = "می‌دونی چقدر دوستت دارم مریم؟ 🥹";
+
+    subtitle.innerText =
+        "یه چیزی هست که می‌خوام از ته قلبم بهت بگم...";
+
+    question.innerText = "❤️";
+
+    options.innerHTML = "";
+    note.innerText = "";
+
+    const message = document.createElement("div");
+    message.className = "final-message";
+
+    message.innerHTML = `
+        <strong>عشق قشنگم مریم ❤️</strong>
+        <br><br>
+
+        می‌دونم این اواخر اون‌جوری که باید و شاید
+        بهت توجه نکردم و شاید باعث شدم دلت بگیره.
+        <br><br>
+
+        راستش خودمم این روزا یه کم به‌هم ریخته‌ام.
+        وقتی شغل و پول و تفریحی که دوست دارم رو ندارم،
+        گاهی خودمم از خودم راضی نیستم.
+        <br><br>
+
+        ولی یه چیزی هیچ‌وقت عوض نشده...
+        <br><br>
+
+        <strong>من هنوزم از قبل بیشتر دوستت دارم مریم ❤️</strong>
+        <br><br>
+
+        تمام تلاش‌هام برای اینه که یه روز بتونم
+        خوشحال‌ترین آدم دنیا کنارت باشم.
+        <br><br>
+
+        نمی‌خوام فقط با حرف دلت رو به دست بیارم؛
+        می‌خوام بیشتر حواسم بهت باشه،
+        بیشتر بهت عشق بدم و با هم روزای قشنگ‌تری بسازیم.
+        <br><br>
+
+        تو برای من خیلی مهمی،
+        حتی تو روزایی که خودم حالم خوب نیست.
+        <br><br>
+
+        <strong>
+            دوستت دارم مریم،
+            بیشتر از چیزی که می‌تونم بنویسم. 💋
+        </strong>
+    `;
+
+    options.appendChild(message);
+
+    const screenshot = document.createElement("div");
+    screenshot.className = "screenshot-box";
+
+    screenshot.innerHTML = `
+        📸 حالا از این صفحه یه اسکرین‌شات بگیر
+        و برای صاحب این سایت بفرست.
+        <br><br>
+
+        <strong>
+            منتظرم ببینم آخرش آشتی کردیم
+            یا هنوز باید نازتو بکشم! 😘❤️
+        </strong>
+        <br><br>
+
+        <strong>مریم، دوستت دارم ❤️</strong>
+    `;
+
+    options.appendChild(screenshot);
+
+    createHearts();
+}
+
+function createHearts() {
+    for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "bg-heart";
+
+            heart.innerText =
+                ["❤️", "💗", "💕", "💖"][
+                    Math.floor(Math.random() * 4)
+                ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.animationDuration =
+                (4 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 9000);
+        }, i * 150);
+    }
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "bg-heart";
+
+    heart.innerText =
+        ["❤️", "💕", "💗"][
+            Math.floor(Math.random() * 3)
+        ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (7 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 12000);
+}, 900);
+
+</script>
+
+</body>
+</html>
